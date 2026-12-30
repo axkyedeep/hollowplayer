@@ -1,0 +1,26 @@
+name: Build Music Player
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build EBOOT.PBP
+        run: docker run --rm -v "${{ github.workspace }}:/source" -w /source pspdev/pspdev:latest make
+
+      - name: Package RetroPlayer
+        run: |
+          mkdir -p RetroPlayer
+          cp EBOOT.PBP RetroPlayer/EBOOT.PBP
+
+      - name: Upload RetroPlayer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RetroPlayer
+          path: RetroPlayer

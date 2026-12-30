@@ -4,13 +4,13 @@
 #include <stdint.h>
 #include "gfx.h"
 
-#define NUM_ANIMS  11
-#define NUM_THEMES 6
+#define NUM_ANIMS  2         /* Spores, Clean */
+#define NUM_THEMES 1
 #define NUM_BGS    6         /* Off, 4 Hollow Knight backgrounds, Cycle per track */
 #define BG_CYCLE   5
-#define HOLLOW_THEME 5       /* the "Hollow" look: serif letters, ornaments (see ui.c) */
-#define HOLLOW_ANIM  6       /* "Mistwalk", the first painted scene */
-#define BG_ANIM      9       /* "Spores", ambient motes over the background image */
+#define HOLLOW_THEME 0       /* the "Hollow" look: serif letters, ornaments (see ui.c) */
+#define BG_ANIM      0       /* "Spores", ambient motes over the background image */
+#define SETTINGS_MAGIC_PREV4 0x52504C38
 #define SETTINGS_MAGIC_PREV3 0x52504C37
 #define SETTINGS_MAGIC_PREV  0x52504C36   /* settings files of the previous versions are upgraded once */
 #define SETTINGS_MAGIC_PREV2 0x52504C35

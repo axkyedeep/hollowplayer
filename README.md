@@ -1,6 +1,6 @@
 # Music Player for PSP Go
 
-A small MP3 player with a dark, quiet fantasy look called **Hollow**: a deep blue-black page with a soft glow, bone-white serif letters, thin pale-blue ornaments (dividers, frames, small diamonds) and painted night scenes with fog, lamps, rain and glowing creatures. The earlier sharp "terminal" look is still here as the other colour themes (Amber, Paper, Phosphor, Ice, Coral); six themes and nine switchable animations in all. It plays MP3 files from the M2 card using the PSP's own hardware MP3 decoder.
+A small MP3 player with a dark, quiet fantasy look called **Hollow**: a deep blue-black page with a soft glow, bone-white serif letters, thin pale-blue ornaments (dividers, frames, small diamonds), four Hollow Knight background scenes, and two switchable background overlays (**Spores** and **Clean**). It plays MP3 files from the M2 card using the PSP's own hardware MP3 decoder.
 
 **Status:** the screens, animations and menus were rendered and checked on a computer, and the audio pipeline was run against a simulated PSP with a slow, stalling memory card. The real PSP is the final test: please report anything that misbehaves.
 
@@ -39,7 +39,7 @@ Where it looks for music, in order: `ms0:/MUSIC`, `ms0:/PSP/MUSIC`, the whole ca
 | Up | 16D sound: Off, Slow, Normal, Fast, then Off again (see "16D sound") |
 | Down | Next sound preset (Normal, Bass Boost, Bass Max, Hip Hop, Dance, Rock, Pop, Jazz, Classical, Vocal, Treble) |
 | Square | Next animation |
-| Triangle | Next colour theme |
+| Triangle | Next background |
 | Circle | Cycle: synced lyrics, then animation only (no text), then text hidden, then back to lyrics (without lyrics it just hides / shows the text) |
 | Select | Settings |
 | Start | Library (song list) |
@@ -78,18 +78,16 @@ Limits: the PSP font has English letters only, so lyrics in other scripts (Hindi
 
 Select opens the settings; changes show live behind the menu and are saved to `settings.cfg` next to the EBOOT.
 
-- **Animation:** Spores (the default: gentle glowing motes that drift and pulse subtly over the selected background), Clean (unobstructed background only), Mistwalk (a blue night walkway with arches, iron railings, lamp posts and a pale moon; four layers slide past at different speeds, fog drifts through, the lamps flicker and flare on the beat), Glowmoss (a green cave of ruined arches with a waterfall, hanging vines, ferns and glowing mushrooms; a shaft of light moves across it), Rainfall (a rainy blue hall with tall windows, hanging lanterns, a covered well and a stone balustrade; rain streaks fall, ripples spread on the wet floor, and a soft flash of lightning comes now and then on a strong beat). In those three painted scenes a small glowing moth flutters through, its wings beating faster with the music, and pale light spirits (a soft bell with trailing threads) drift by; every band is also a small light that rises with the music. Cavern (a dark cave with a hanging lantern, drifting spores and a small light for every band that rises with the music, with ripples on the floor on every beat), Bars, Prism (a beam of light through a glass prism; the rainbow spreads wider and throws sparks on every beat), Drift (a sports car sliding down a night road with tyre smoke; the music sets the speed and the smoke, and the beat makes the car pop flames and flash its lights), Aurora, Radial
-- **Background:** Off (the plain/grid theme backdrop), Tramway, Mantis Lords, Greenpath, Fog Canyon, or Cycle (the default: switches to the next background on every track change). Pre-scaled into `bgs.h` with readability shading behind the HUD, lyrics and menus; press **Circle** to hide the HUD and view the background full-screen
-- **Bg brightness:** Soft, Balanced (default), or Vivid — adjusts how lightly the background is dimmed behind the visualizer on the player screen and in menus
+- **Animation:** Spores (the default: gentle glowing motes tuned to each background that drift and pulse subtly with the music) or Clean (unobstructed background only)
+- **Background:** Off (the plain Hollow backdrop), Tramway, Mantis Lords, Greenpath, Fog Canyon, or Cycle (the default: switches to the next background on every track change). Pre-scaled into `bgs.h` with readability shading behind the HUD, lyrics and menus; press **Circle** to hide the HUD and view the background full-screen
+- **Bg brightness:** Soft, Balanced (default), or Vivid — adjusts how lightly the background is dimmed behind the player and in menus
 - **16D sound:** Off, Slow, Normal, Fast (see above)
 - **Stats box:** show the small box of playback numbers on the player screen (see "If the sound stutters")
 - **Sound:** Normal, Bass Boost, Bass Max, Hip Hop, Dance, Rock, Pop, Jazz, Classical, Vocal, Treble. This is a 5-band equaliser; the active preset is shown in the second row at the top of the player screen (for example `JAZZ`). Presets lower the overall level a little to avoid distortion, so raise the PSP volume if needed. Press **Down** on the player screen to cycle presets without opening the menu
-- **Colour theme:** **Hollow** (the default: the whole app gets the new look described at the top, with serif letters, ornaments, a centred layout and a settings list that scrolls; the other themes keep the sharp terminal layout), Amber (black with amber highlights), Paper (dark ink on cream with red highlights, and the cover is printed as a two-colour dither), Phosphor (green), Ice (blue), Coral
-- **Cover art:** Off, Colour (the real picture) or Themed (the picture recoloured in the theme's colours). The cover sits in a sharp square with accent brackets in the corners that breathe on the beat; songs without a usable cover show a plain tile with a music note
-- **Sensitivity** and **Speed** of the animations
-- **Bars:** 16 or 32 (Bars and Radial)
-- **Glow:** soft glow and reflections behind the animation, on or off (turn it off if you want the lightest possible drawing)
-- **Auto-cycle:** change animation every 20 seconds
+- **Cover art:** Off, Colour (the real picture) or Themed (the picture recoloured in the theme's colours). The cover sits in an ornate Hollow frame that swells on the beat; songs without a usable cover show a plain tile with a music note
+- **Sensitivity** and **Speed** of the spores and pulse
+- **Glow:** soft glow behind the spores, on or off (turn it off if you want the lightest possible drawing)
+- **Auto-cycle:** switch between Spores and Clean every 20 seconds
 - **Shuffle**, **Repeat** (off / all / one)
 - **CPU speed:** 333 MHz (smoother) or 222 MHz (longer battery)
 - **Keep awake:** stops the PSP from dimming or sleeping while the app runs
@@ -130,8 +128,8 @@ If it still stutters, send me a photo of these numbers while it happens.
 
 ## Credits
 
-The Hollow look is set in **Cinzel** (Natanael Gama) for titles and small labels and **EB Garamond** (Georg Duffner, Octavio Pardo) for everything else. The other themes use **Space Mono** (Colophon Foundry). All three fonts are used under the SIL Open Font License 1.1. The letters are pre-rendered into `font_hk.h` and `font_ui.h`, so no font file is needed on the PSP.
+The Hollow look is set in **Cinzel** (Natanael Gama) for titles and small labels and **EB Garamond** (Georg Duffner, Octavio Pardo) for everything else. The stats box uses **Space Mono** (Colophon Foundry). All three fonts are used under the SIL Open Font License 1.1. The letters are pre-rendered into `font_hk.h` and `font_ui.h`, so no font file is needed on the PSP.
 
-The three scenes (Mistwalk, Glowmoss, Rainfall), the moth, the light spirits, the cave, the lantern, the ornaments and the icon are all original drawings made for this player; the scenes are painted by a small script and stored in `scenes.h`. The look is only inspired by the general mood of dark fantasy games; it uses none of their characters, logos or artwork.
+The Hollow Knight backgrounds are pre-scaled into `bgs.h`, and the Hollow ornaments and icon are drawn for this player.
 
-If you used an earlier version: your saved settings are kept, but the first start with this version switches from the previous default animation to **Spores** with the **Cycle** background mode once (if you had picked another animation yourself, it is kept). Press **Triangle** (theme) and **Square** (animation), or open **Settings (Select)** to adjust **Background** and **Bg brightness**.
+If you used an earlier version: your saved settings are kept, but the first start with this version switches to the **Hollow** look, **Spores**, and **Cycle** background mode (or keeps **Clean** if selected). Press **Triangle** (background) and **Square** (Spores / Clean), or open **Settings (Select)** to adjust **Background** and **Bg brightness**.

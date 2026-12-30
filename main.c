@@ -128,16 +128,15 @@ static void settings_load(void)
     t = g_set;                                         /* fields missing from an older, shorter file keep their defaults */
     int got = sceIoRead(fd, &t, sizeof t);
     if (got >= (int)offsetof(Settings, spatial) &&
-        (t.magic == g_set.magic || t.magic == SETTINGS_MAGIC_PREV3 ||
-         t.magic == SETTINGS_MAGIC_PREV || t.magic == SETTINGS_MAGIC_PREV2)) {
-        if (t.magic == SETTINGS_MAGIC_PREV2) {         /* from before the redesign: keep every choice, but show the new look once */
-            t.theme = HOLLOW_THEME;
-            t.anim = BG_ANIM;
-        } else if (t.magic == SETTINGS_MAGIC_PREV && t.anim == 5) {   /* old default animation (Cavern): move to Spores over background */
-            t.anim = BG_ANIM;
-        } else if (t.magic == SETTINGS_MAGIC_PREV3 && t.anim == HOLLOW_ANIM) {
+        (t.magic == g_set.magic || t.magic == SETTINGS_MAGIC_PREV4 ||
+         t.magic == SETTINGS_MAGIC_PREV3 || t.magic == SETTINGS_MAGIC_PREV ||
+         t.magic == SETTINGS_MAGIC_PREV2)) {
+        if (t.magic == SETTINGS_MAGIC_PREV4) {
+            t.anim = (t.anim == 10) ? 1 : BG_ANIM;     /* old Clean (10) -> Clean (1), anything else -> Spores (0) */
+        } else {
             t.anim = BG_ANIM;
         }
+        t.theme = HOLLOW_THEME;
         t.magic = g_set.magic;
         g_set = t;
         settings_clamp(&g_set);
@@ -1069,7 +1068,7 @@ int main(int argc, char **argv)
                 toast("Sound:", eq_names[g_set.eq]);
             }
             if (pressed & PSP_CTRL_SQUARE) { ui_settings_change(&g_set, UI_SET_ANIM, 1); toast(viz_anim_names[g_set.anim], NULL); autocycle_t = 0; }
-            if (pressed & PSP_CTRL_TRIANGLE) { ui_settings_change(&g_set, UI_SET_THEME, 1); toast(viz_themes[g_set.theme].name, NULL); }
+            if (pressed & PSP_CTRL_TRIANGLE) { ui_settings_change(&g_set, UI_SET_BG, 1); toast("Background:", viz_bg_names[g_set.bg]); }
             if (pressed & PSP_CTRL_CIRCLE) {                              /* lyrics -> animation only -> no text -> lyrics ... */
                 if (g_hud && lyr_count > 0 && !g_lyr_off) { g_lyr_off = 1; toast("Animation only", NULL); }
                 else if (g_hud) { g_hud = 0; g_lyr_off = 0; g_toast_t = 0; }
